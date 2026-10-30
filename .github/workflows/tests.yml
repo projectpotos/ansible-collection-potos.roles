@@ -20,7 +20,7 @@ jobs:
       contents: read
     uses: projectpotos/actions/.github/workflows/test-ansible-collection.yaml@3c748ef546446a6a7d84dbaa98316c70f4fc114b # v0.8.1
     with:
-      molecule-scenarios: '["wallpaper", "dnf"]'
+      molecule-scenarios: '["wallpaper", "dnf", "netbird"]'
       molecule-distros: '["fedora45"]'
       shellcheck-jinja: true
 
