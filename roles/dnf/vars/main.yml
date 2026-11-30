@@ -1,0 +1,12 @@
+---
+dnf_enabled_ids: >-
+  {{ (dnf_repositories | rejectattr('enabled', 'defined') | list
+  + dnf_repositories | selectattr('enabled', 'defined') | selectattr('enabled') | list)
+  | map(attribute='id') | list + dnf_enabled_unmanaged }}
+
+dnf_packages_absent: >-
+  {{ dnf_packages | selectattr('state', 'defined') | selectattr('state', 'eq', 'absent')
+  | map(attribute='name') | list }}
+
+dnf_packages_present: >-
+  {{ dnf_packages | map(attribute='name') | difference(dnf_packages_absent) }}

@@ -1,0 +1,37 @@
+---
+- name: Prepare
+  hosts: all
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Plant unmanaged repositories
+      ansible.builtin.copy:
+        dest: /etc/yum.repos.d/brotherhood.repo
+        content: |
+          [magneto]
+          name=Magneto
+          baseurl=https://magneto.example/repo/
+          enabled=1
+
+          [mystique]
+          name=Mystique
+          baseurl=https://mystique.example/repo/
+          enabled=0
+          skip_if_unavailable=1
+        mode: "0644"
+
+    - name: Install a package the role must remove
+      ansible.builtin.dnf:
+        name: tree
+        state: present
+
+    - name: Copy the signing keys
+      ansible.builtin.copy:
+        src: keys/
+        dest: /root/keys/
+        mode: "0644"
+
+    - name: Import a signing key the role must remove
+      ansible.builtin.rpm_key:
+        key: /root/keys/magneto.asc
+        state: present

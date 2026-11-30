@@ -1,0 +1,36 @@
+---
+- name: Converge
+  hosts: all
+  become: true
+  gather_facts: true
+  vars:
+    dnf_repositories:
+      - id: cerebro
+        name: Cerebro
+        baseurl: https://pulp.xavier.example/pulp/content/cerebro/$releasever/
+        gpgkey: https://pulp.xavier.example/keys/cerebro.asc
+        options:
+          metadata_expire: 1h
+          skip_if_unavailable: true
+      - id: danger-room
+        baseurl: https://pulp.xavier.example/pulp/content/danger-room/
+        enabled: false
+    dnf_enabled_unmanaged:
+      - fedora
+      - mystique
+    dnf_excludes:
+      - sentinel*
+      - cerebro-legacy
+    dnf_gpg_keys:
+      - key: /root/keys/xavier.asc
+        fingerprint: C0C061544D13CE9C427FD8EB46CB4234F164F3C3
+      - key: 5C74DBD2FBEE6EE1D33E6BC7A136B037F3353791
+        state: absent
+    dnf_packages:
+      - name: zip
+      - name: tree
+        state: absent
+  tasks:
+    - name: Run the dnf role
+      ansible.builtin.include_role:
+        name: projectpotos.roles.dnf
