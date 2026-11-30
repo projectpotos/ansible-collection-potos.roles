@@ -1,6 +1,7 @@
 # dnf
 
-Role to manage dnf repositories of Potos Linux Clients.
+Role to manage dnf repositories, signing keys and packages of Potos Linux
+Clients.
 
 Makes the repositories listed in `dnf_repositories` the only package sources
 of the client. They are written to `/etc/yum.repos.d/potos.repo`, and every
@@ -8,6 +9,10 @@ other repository is disabled through `/etc/dnf/repos.override.d`.
 
 The role fails without changing anything if no repository would remain
 enabled.
+
+Signing keys listed in `dnf_gpg_keys` are imported into the rpm keyring and
+packages listed in `dnf_packages` are installed, after the repositories are
+in place. Entries with `state: absent` are removed instead.
 
 ## Example Playbook
 
@@ -39,6 +44,12 @@ dnf_enabled_unmanaged: []
 
 # Packages excluded from all dnf operations (globs allowed)
 dnf_excludes: []
+
+# Signing keys to manage
+dnf_gpg_keys: []
+
+# Packages to manage
+dnf_packages: []
 ```
 
 ### Example
@@ -61,6 +72,17 @@ dnf_enabled_unmanaged:
 
 dnf_excludes:
   - kernel*
+
+dnf_gpg_keys:
+  - key: https://pulp.example.com/keys/netbird.asc
+    fingerprint: 0123456789ABCDEF0123456789ABCDEF01234567
+  - key: 89ABCDEF0123456789ABCDEF0123456789ABCDEF
+    state: absent
+
+dnf_packages:
+  - name: netbird
+  - name: firefox
+    state: absent
 ```
 
 | variable | Default  | Description                                                           |

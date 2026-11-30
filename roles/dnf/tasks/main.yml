@@ -8,6 +8,15 @@
       dnf_enabled_unmanaged.
     quiet: true
 
+- name: Manage signing keys
+  ansible.builtin.rpm_key:
+    key: "{{ item.key }}"
+    fingerprint: "{{ item.fingerprint | default(omit) }}"
+    state: "{{ item.state | default('present') }}"
+  loop: "{{ dnf_gpg_keys }}"
+  loop_control:
+    label: "{{ item.key }}"
+
 - name: Install managed repositories
   ansible.builtin.template:
     src: etc/yum.repos.d/potos.repo
@@ -51,3 +60,15 @@
     state: absent
   when: dnf_excludes | length == 0
   notify: restart_packagekit
+
+- name: Remove packages
+  ansible.builtin.dnf:
+    name: "{{ dnf_packages_absent }}"
+    state: absent
+  when: dnf_packages_absent | length > 0
+
+- name: Install packages
+  ansible.builtin.dnf:
+    name: "{{ dnf_packages_present }}"
+    state: present
+  when: dnf_packages_present | length > 0

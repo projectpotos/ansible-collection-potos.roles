@@ -1,7 +1,7 @@
 ---
 galaxy_info:
   author: Project Potos
-  description: Role to manage dnf repositories of Potos Linux Clients.
+  description: Role to manage dnf repositories, keys and packages of Potos Linux Clients.
   company: potos
   license: GPL-3.0-only
   min_ansible_version: "2.14"

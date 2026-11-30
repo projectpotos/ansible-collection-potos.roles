@@ -13,7 +13,7 @@
     - name: Only the managed and the allowed repositories are enabled
       ansible.builtin.assert:
         that:
-          - dnf_enabled.stdout | from_json | map(attribute='id') | sort == ['cerebro', 'mystique']
+          - dnf_enabled.stdout | from_json | map(attribute='id') | sort == ['cerebro', 'fedora', 'mystique']
 
     - name: Read the main dnf config
       ansible.builtin.command:
@@ -38,3 +38,24 @@
           - dnf_cerebro.stdout is regex('(?m)^gpgcheck = 1$')
           - dnf_cerebro.stdout is regex('(?m)^countme = 0$')
           - dnf_cerebro.stdout is regex('(?m)^metadata_expire = 3600$')
+
+    - name: List the signing keys
+      ansible.builtin.command:
+        cmd: rpmkeys --list
+      register: dnf_keys
+      changed_when: false
+
+    - name: The signing keys are imported and removed
+      ansible.builtin.assert:
+        that:
+          - "'xavier@xmen.example' in dnf_keys.stdout"
+          - "'magneto@xmen.example' not in dnf_keys.stdout"
+
+    - name: Gather the installed packages
+      ansible.builtin.package_facts:
+
+    - name: The packages are installed and removed
+      ansible.builtin.assert:
+        that:
+          - "'zip' in ansible_facts.packages"
+          - "'tree' not in ansible_facts.packages"

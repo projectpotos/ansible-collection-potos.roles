@@ -7,3 +7,9 @@ dnf_enabled_unmanaged: []
 
 # Packages excluded from all dnf operations
 dnf_excludes: []
+
+# Signing keys to manage
+dnf_gpg_keys: []
+
+# Packages to manage
+dnf_packages: []

@@ -1,7 +1,7 @@
 ---
 argument_specs:
   main:
-    short_description: Role to manage dnf repositories of Potos Linux Clients.
+    short_description: Role to manage dnf repositories, keys and packages of Potos Linux Clients.
     description:
       - Makes O(dnf_repositories) the only package sources of the client.
         The repositories are written to C(/etc/yum.repos.d/potos.repo) and
@@ -69,3 +69,52 @@ argument_specs:
         elements: str
         required: false
         default: []
+      dnf_gpg_keys:
+        description:
+          - Signing keys to manage in the rpm keyring. Imported keys let
+            packages of O(dnf_repositories) verify without a prompt.
+        type: list
+        elements: dict
+        required: false
+        default: []
+        options:
+          key:
+            description:
+              - URL of the key, or path of the key file on the client. With
+                O(dnf_gpg_keys[].state=absent) also the ID of the key.
+            type: str
+            required: true
+          fingerprint:
+            description:
+              - Fingerprint the key has to match, the import fails
+                otherwise. Recommended for keys given as URL.
+            type: str
+            required: false
+          state:
+            description: Whether the key is imported or removed.
+            type: str
+            required: false
+            default: present
+            choices:
+              - present
+              - absent
+      dnf_packages:
+        description:
+          - Packages to manage.
+        type: list
+        elements: dict
+        required: false
+        default: []
+        options:
+          name:
+            description: Name of the package.
+            type: str
+            required: true
+          state:
+            description: Whether the package is installed or removed.
+            type: str
+            required: false
+            default: present
+            choices:
+              - present
+              - absent
