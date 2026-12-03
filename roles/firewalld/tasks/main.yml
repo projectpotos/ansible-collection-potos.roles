@@ -1,4 +1,17 @@
 ---
+- name: Dnf - Ensure the latest version of firewalld is installed
+  ansible.builtin.dnf:
+    name: firewalld
+    state: latest
+
+- name: Systemd - Ensure firewalld is enabled and started
+  ansible.builtin.systemd_service:
+    name: firewalld
+    enabled: true
+    state: started
+
+# --------------------------------------------------------------------------------
+
 - name: Firewalld - Get available icmp types
   ansible.builtin.command:
     cmd: firewall-cmd --get-icmptypes
@@ -24,7 +37,7 @@
 - name: Template - Write custom firewalld zone
   ansible.builtin.template:
     src: zone.xml.j2
-    dest: "/etc/firewalld/zones/{{ firewalld_potos_zone_name }}.xml"
+    dest: "/etc/firewalld/zones/potos.xml"
     owner: root
     group: root
     mode: "0644"

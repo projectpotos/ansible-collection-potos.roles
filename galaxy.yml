@@ -15,8 +15,7 @@ license_file: LICENSE
 
 # TO-DO: update the tags based on your content type
 tags: ["linux", "tools"]
-dependencies:
-  ansible.posix: ">=1.0.0"
+dependencies: {}
 
 repository: https://github.com/projectpotos/ansible-collection-potos.roles
 documentation: https://potos.dev/docs

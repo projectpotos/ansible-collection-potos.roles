@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- {{ ansible_managed }} -->
 <zone>
-  <short>{{ firewalld_potos_zone_name }}</short>
-  <description>Unsolicited incoming network packets are rejected from port 1 to 1024, except for select network services. Incoming packets that are related to outgoing network connections are accepted. Outgoing network connections are allowed.</description>
+  <short>potos</short>
+  <description>This zone blocks all inbound network packets, except for select services & exceptions. Incoming packets that are related to outgoing network connections are accepted. Outgoing network connections are allowed.</description>
 {% for service in (firewalld_services + firewalld_host_services) | unique %}
   <service name="{{ service }}"/>
 {% endfor %}

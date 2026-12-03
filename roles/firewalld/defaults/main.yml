@@ -1,6 +1,4 @@
 ---
-firewalld_potos_zone_name: potos
-
 # defaults for default config
 firewalld_services:
   - dhcpv6-client
