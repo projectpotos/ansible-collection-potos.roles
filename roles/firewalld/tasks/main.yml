@@ -2,7 +2,7 @@
 - name: Dnf - Ensure the latest version of firewalld is installed
   ansible.builtin.dnf:
     name: firewalld
-    state: latest
+    state: present
 
 - name: Systemd - Ensure firewalld is enabled and started
   ansible.builtin.systemd_service:
