@@ -29,6 +29,20 @@
     dnf_packages:
       - name: zip
       - name: tree
+    dnf_group_repositories:
+      - id: danger-room
+        baseurl: https://pulp.xavier.example/pulp/content/danger-room/
+        options:
+          skip_if_unavailable: true
+    dnf_group_excludes:
+      - sentinel*
+      - nimrod
+    dnf_host_repositories:
+      - id: danger-room
+        baseurl: https://pulp.xavier.example/pulp/content/danger-room/
+        enabled: false
+    dnf_host_packages:
+      - name: tree
         state: absent
   tasks:
     - name: Run the dnf role

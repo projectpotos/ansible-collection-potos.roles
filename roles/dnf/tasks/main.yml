@@ -13,7 +13,7 @@
     key: "{{ item.key }}"
     fingerprint: "{{ item.fingerprint | default(omit) }}"
     state: "{{ item.state | default('present') }}"
-  loop: "{{ dnf_gpg_keys }}"
+  loop: "{{ dnf_all_gpg_keys }}"
   loop_control:
     label: "{{ item.key }}"
 
@@ -51,14 +51,14 @@
     owner: root
     group: root
     mode: "0644"
-  when: dnf_excludes | length > 0
+  when: dnf_all_excludes | length > 0
   notify: restart_packagekit
 
 - name: Remove package excludes
   ansible.builtin.file:
     path: /etc/dnf/libdnf5.conf.d/50-potos.conf
     state: absent
-  when: dnf_excludes | length == 0
+  when: dnf_all_excludes | length == 0
   notify: restart_packagekit
 
 - name: Remove packages

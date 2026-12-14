@@ -1,12 +1,30 @@
 ---
+dnf_all_repositories: >-
+  {{ (dnf_repositories + dnf_group_repositories + dnf_host_repositories)
+  | reverse | unique(attribute='id') | reverse | list }}
+
+dnf_all_enabled_unmanaged: >-
+  {{ (dnf_enabled_unmanaged + dnf_group_enabled_unmanaged + dnf_host_enabled_unmanaged) | unique }}
+
+dnf_all_excludes: >-
+  {{ (dnf_excludes + dnf_group_excludes + dnf_host_excludes) | unique }}
+
+dnf_all_gpg_keys: >-
+  {{ (dnf_gpg_keys + dnf_group_gpg_keys + dnf_host_gpg_keys)
+  | reverse | unique(attribute='key') | reverse | list }}
+
+dnf_all_packages: >-
+  {{ (dnf_packages + dnf_group_packages + dnf_host_packages)
+  | reverse | unique(attribute='name') | reverse | list }}
+
 dnf_enabled_ids: >-
-  {{ (dnf_repositories | rejectattr('enabled', 'defined') | list
-  + dnf_repositories | selectattr('enabled', 'defined') | selectattr('enabled') | list)
-  | map(attribute='id') | list + dnf_enabled_unmanaged }}
+  {{ (dnf_all_repositories | rejectattr('enabled', 'defined') | list
+  + dnf_all_repositories | selectattr('enabled', 'defined') | selectattr('enabled') | list)
+  | map(attribute='id') | list + dnf_all_enabled_unmanaged }}
 
 dnf_packages_absent: >-
-  {{ dnf_packages | selectattr('state', 'defined') | selectattr('state', 'eq', 'absent')
+  {{ dnf_all_packages | selectattr('state', 'defined') | selectattr('state', 'eq', 'absent')
   | map(attribute='name') | list }}
 
 dnf_packages_present: >-
-  {{ dnf_packages | map(attribute='name') | difference(dnf_packages_absent) }}
+  {{ dnf_all_packages | map(attribute='name') | difference(dnf_packages_absent) }}

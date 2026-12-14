@@ -50,6 +50,40 @@ dnf_gpg_keys: []
 
 # Packages to manage
 dnf_packages: []
+
+# Same as above, added on top for groups
+dnf_group_repositories: []
+dnf_group_enabled_unmanaged: []
+dnf_group_excludes: []
+dnf_group_gpg_keys: []
+dnf_group_packages: []
+
+# Same as above, added on top for single hosts
+dnf_host_repositories: []
+dnf_host_enabled_unmanaged: []
+dnf_host_excludes: []
+dnf_host_gpg_keys: []
+dnf_host_packages: []
+```
+
+The `dnf_group_*` and `dnf_host_*` variables are meant for group and host
+variables. The three levels are added together. If a repository ID, key or
+package name appears on more than one level, the host entry wins over the
+group entry, which wins over the plain one:
+
+```yaml
+# group_vars/all.yml
+dnf_packages:
+  - name: firefox
+
+# group_vars/kiosk.yml
+dnf_group_packages:
+  - name: firefox
+    state: absent
+
+# host_vars/cerebro.yml
+dnf_host_packages:
+  - name: netbird
 ```
 
 ### Example

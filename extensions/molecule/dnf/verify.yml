@@ -24,7 +24,7 @@
     - name: The excludes are in effect
       ansible.builtin.assert:
         that:
-          - dnf_main.stdout is regex('(?m)^excludepkgs = sentinel\*, ?cerebro-legacy$')
+          - dnf_main.stdout is regex('(?m)^excludepkgs = sentinel\*, ?cerebro-legacy, ?nimrod$')
 
     - name: Read the configuration of the managed repository
       ansible.builtin.command:
