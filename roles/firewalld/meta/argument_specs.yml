@@ -1,0 +1,50 @@
+---
+# argument spec file for projectpotos.roles.firewalld
+
+argument_specs:
+  main:
+    short_description: Manage the firewalld config and the default potos zone.
+    options:
+      firewalld_services:
+        type: list
+        elements: str
+        default:
+          - dhcpv6-client
+        description: firewalld services to allow.
+      firewalld_tcp_ports:
+        type: list
+        elements: str
+        default: []
+        description: TCP ports (or port ranges) to open.
+      firewalld_udp_ports:
+        type: list
+        elements: str
+        default: []
+        description: UDP ports (or port ranges) to open.
+      firewalld_icmp_allowed:
+        type: list
+        elements: str
+        default: []
+        description:
+          - ICMP types (see firewall-cmd --get-icmptypes) to allow.
+          - All other ICMP types known to firewalld are blocked.
+      firewalld_host_services:
+        type: list
+        elements: str
+        default: []
+        description: Additional host-specific firewalld services to allow.
+      firewalld_host_tcp_ports:
+        type: list
+        elements: str
+        default: []
+        description: Additional host-specific TCP ports (or port ranges) to open.
+      firewalld_host_udp_ports:
+        type: list
+        elements: str
+        default: []
+        description: Additional host-specific UDP ports (or port ranges) to open.
+      firewalld_host_icmp_allowed:
+        type: list
+        elements: str
+        default: []
+        description: Additional host-specific ICMP types to allow.
