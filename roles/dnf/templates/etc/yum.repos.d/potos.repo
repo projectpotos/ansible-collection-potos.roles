@@ -1,5 +1,5 @@
 # {{ ansible_managed }}
-{% for repo in dnf_repositories %}
+{% for repo in dnf_all_repositories %}
 
 [{{ repo.id }}]
 name={{ repo.name | default(repo.id) }}

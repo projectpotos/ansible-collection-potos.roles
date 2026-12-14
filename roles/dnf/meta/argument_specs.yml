@@ -10,6 +10,11 @@ argument_specs:
         any repository file added later by a package or by hand.
       - The role fails without changing anything if no repository would
         remain enabled.
+      - Every option also exists as C(dnf_group_*) and C(dnf_host_*), to be
+        set in group and host variables. The three levels are added
+        together. If a repository ID, key or package name appears on more
+        than one level, the host entry wins over the group entry, which wins
+        over the plain one.
 
     options:
       dnf_repositories:
@@ -20,7 +25,7 @@ argument_specs:
         elements: dict
         required: false
         default: []
-        options:
+        options: &dnf_repositories_options
           id:
             description: Repository ID.
             type: str
@@ -77,7 +82,7 @@ argument_specs:
         elements: dict
         required: false
         default: []
-        options:
+        options: &dnf_gpg_keys_options
           key:
             description:
               - URL of the key, or path of the key file on the client. With
@@ -105,7 +110,7 @@ argument_specs:
         elements: dict
         required: false
         default: []
-        options:
+        options: &dnf_packages_options
           name:
             description: Name of the package.
             type: str
@@ -118,3 +123,79 @@ argument_specs:
             choices:
               - present
               - absent
+      dnf_group_repositories:
+        description:
+          - Same as O(dnf_repositories), meant to be set for a group.
+        type: list
+        elements: dict
+        required: false
+        default: []
+        options: *dnf_repositories_options
+      dnf_group_enabled_unmanaged:
+        description:
+          - Same as O(dnf_enabled_unmanaged), meant to be set for a group.
+        type: list
+        elements: str
+        required: false
+        default: []
+      dnf_group_excludes:
+        description:
+          - Same as O(dnf_excludes), meant to be set for a group.
+        type: list
+        elements: str
+        required: false
+        default: []
+      dnf_group_gpg_keys:
+        description:
+          - Same as O(dnf_gpg_keys), meant to be set for a group.
+        type: list
+        elements: dict
+        required: false
+        default: []
+        options: *dnf_gpg_keys_options
+      dnf_group_packages:
+        description:
+          - Same as O(dnf_packages), meant to be set for a group.
+        type: list
+        elements: dict
+        required: false
+        default: []
+        options: *dnf_packages_options
+      dnf_host_repositories:
+        description:
+          - Same as O(dnf_repositories), meant to be set for a single host.
+        type: list
+        elements: dict
+        required: false
+        default: []
+        options: *dnf_repositories_options
+      dnf_host_enabled_unmanaged:
+        description:
+          - Same as O(dnf_enabled_unmanaged), meant to be set for a single host.
+        type: list
+        elements: str
+        required: false
+        default: []
+      dnf_host_excludes:
+        description:
+          - Same as O(dnf_excludes), meant to be set for a single host.
+        type: list
+        elements: str
+        required: false
+        default: []
+      dnf_host_gpg_keys:
+        description:
+          - Same as O(dnf_gpg_keys), meant to be set for a single host.
+        type: list
+        elements: dict
+        required: false
+        default: []
+        options: *dnf_gpg_keys_options
+      dnf_host_packages:
+        description:
+          - Same as O(dnf_packages), meant to be set for a single host.
+        type: list
+        elements: dict
+        required: false
+        default: []
+        options: *dnf_packages_options

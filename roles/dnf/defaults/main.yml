@@ -13,3 +13,17 @@ dnf_gpg_keys: []
 
 # Packages to manage
 dnf_packages: []
+
+# Same as above, added on top for groups
+dnf_group_repositories: []
+dnf_group_enabled_unmanaged: []
+dnf_group_excludes: []
+dnf_group_gpg_keys: []
+dnf_group_packages: []
+
+# Same as above, added on top for single hosts
+dnf_host_repositories: []
+dnf_host_enabled_unmanaged: []
+dnf_host_excludes: []
+dnf_host_gpg_keys: []
+dnf_host_packages: []
