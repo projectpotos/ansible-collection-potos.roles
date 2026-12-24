@@ -1,0 +1,35 @@
+---
+# Name of the system dconf database the settings are written to
+dconf_db_name: local
+
+# Name of the keyfile and of the lock file in the database
+dconf_filename: 99-potos
+
+# Generic settings for a group of hosts (lowest precedence)
+dconf_group_settings: []
+
+# Customizations of individual hosts, override the group settings
+dconf_host_settings: []
+
+# Settings to enforce, override the group and host settings
+dconf_default_settings:
+  - path: /org/gnome/desktop/session/idle-delay
+    value: uint32 295
+    comment: Seconds of inactivity before the screen blanks (5 minutes)
+    force: true
+  - path: /org/gnome/desktop/screensaver/lock-enabled
+    value: true
+    comment: Lock the screen when it blanks
+    force: true
+  - path: /org/gnome/desktop/screensaver/lock-delay
+    value: uint32 5
+    comment: Seconds between blanking and locking (0 = lock immediately)
+    force: true
+  - path: /org/gnome/desktop/interface/color-scheme
+    value: "'prefer-dark'"
+    comment: Force dark theme because it's objectively superior
+    force: false
+  - path: /org/gnome/desktop/interface/accent-color
+    value: "'pink'"
+    comment: Pink accent colors
+    force: false

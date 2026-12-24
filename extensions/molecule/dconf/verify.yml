@@ -1,0 +1,74 @@
+---
+- name: Verify
+  hosts: all
+  become: true
+  gather_facts: false
+  vars:
+    expected_settings:
+      /org/gnome/desktop/session/idle-delay: uint32 295
+      /org/gnome/desktop/screensaver/lock-enabled: "true"
+      /org/gnome/desktop/screensaver/lock-delay: uint32 0
+      /org/xavier/cerebro/operator: "'jean-grey'"
+      /org/xavier/danger-room/enabled: "true"
+      /org/xavier/blackbird/pilot: "'cyclops'"
+      /codename: "'x-men'"
+    expected_locks:
+      - /org/gnome/desktop/session/idle-delay
+      - /org/gnome/desktop/screensaver/lock-enabled
+      - /org/xavier/danger-room/enabled
+  tasks:
+    - name: Run the role with an invalid key path
+      block:
+        - name: Run the dconf role
+          ansible.builtin.include_role:
+            name: projectpotos.roles.dconf
+          vars:
+            dconf_host_settings:
+              - path: /org/brotherhood/
+                value: "'sentinel'"
+
+        - name: The invalid key path is not accepted
+          ansible.builtin.fail:
+            msg: The role accepted the key path /org/brotherhood/
+      rescue:
+        - name: The role failed on the invalid key path
+          ansible.builtin.assert:
+            that:
+              - "'/org/brotherhood/' in ansible_failed_result.results | map(attribute='msg') | join"
+
+    - name: Read the settings
+      ansible.builtin.command:
+        cmd: dconf read {{ item }}
+      loop: "{{ expected_settings.keys() | list + ['/org/brotherhood/helmet'] }}"
+      register: dconf_read
+      changed_when: false
+
+    - name: The settings are applied and the stale setting is removed
+      ansible.builtin.assert:
+        that:
+          - >-
+            (dconf_read.results | items2dict(key_name='item', value_name='stdout'))
+            == (expected_settings | combine({'/org/brotherhood/helmet': ''}))
+
+    - name: List the locks
+      ansible.builtin.command:
+        cmd: dconf list-locks /
+      register: dconf_locks
+      changed_when: false
+
+    - name: Only the forced settings are locked and the stale lock is removed
+      ansible.builtin.assert:
+        that:
+          - expected_locks | difference(dconf_locks.stdout_lines) == []
+          - expected_settings.keys() | difference(expected_locks) | intersect(dconf_locks.stdout_lines) == []
+          - "'/org/brotherhood/helmet' not in dconf_locks.stdout_lines"
+
+    - name: Read the keyfile
+      ansible.builtin.slurp:
+        src: /etc/dconf/db/local.d/99-potos
+      register: dconf_keyfile
+
+    - name: The comments are written to the keyfile
+      ansible.builtin.assert:
+        that:
+          - dconf_keyfile.content | b64decode is search('(?m)^# Who sits in Cerebro\noperator=')

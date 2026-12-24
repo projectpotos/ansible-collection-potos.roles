@@ -1,0 +1,8 @@
+---
+dconf_db_dir: "/etc/dconf/db/{{ dconf_db_name }}.d"
+
+# All settings in ascending precedence
+__dconf_all_settings: "{{ dconf_group_settings + dconf_host_settings + dconf_default_settings }}"
+
+# One setting per path, the last one wins
+__dconf_settings: "{{ dict(__dconf_all_settings | map(attribute='path') | zip(__dconf_all_settings)).values() | list }}"

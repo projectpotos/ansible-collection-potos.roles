@@ -1,0 +1,37 @@
+---
+- name: Prepare
+  hosts: all
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Create the dconf database directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0755"
+      loop:
+        - /etc/dconf/db/local.d
+        - /etc/dconf/db/local.d/locks
+
+    - name: Plant a keyfile the role must override
+      ansible.builtin.copy:
+        dest: /etc/dconf/db/local.d/00-magneto
+        content: |
+          [org/gnome/desktop/session]
+          idle-delay=uint32 0
+        mode: "0644"
+
+    - name: Plant a stale setting the role must remove
+      ansible.builtin.copy:
+        dest: /etc/dconf/db/local.d/99-potos
+        content: |
+          [org/brotherhood]
+          helmet=true
+        mode: "0644"
+
+    - name: Plant a stale lock the role must remove
+      ansible.builtin.copy:
+        dest: /etc/dconf/db/local.d/locks/99-potos
+        content: |
+          /org/brotherhood/helmet
+        mode: "0644"

@@ -1,0 +1,11 @@
+# {{ ansible_managed }}
+{% for dir in __dconf_settings | map(attribute='path') | map('dirname') | unique %}
+
+[{{ dir if dir == '/' else dir[1:] }}]
+{% for setting in __dconf_settings if setting.path | dirname == dir %}
+{% if setting.comment is defined and setting.comment %}
+# {{ setting.comment }}
+{% endif %}
+{{ setting.path | basename }}={{ setting.value | string | lower if setting.value is boolean else setting.value }}
+{% endfor %}
+{% endfor %}

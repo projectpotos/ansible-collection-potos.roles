@@ -1,0 +1,4 @@
+# {{ ansible_managed }}
+{% for setting in __dconf_settings if setting.force | default(false) | bool %}
+{{ setting.path }}
+{% endfor %}

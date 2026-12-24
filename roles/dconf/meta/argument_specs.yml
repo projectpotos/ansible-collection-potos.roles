@@ -1,0 +1,137 @@
+---
+argument_specs:
+  main:
+    short_description: Role to manage forced dconf options of Potos Linux Clients.
+    description:
+      - Writes the settings as a keyfile to the system dconf database
+        O(dconf_db_name) and locks the keys with C(force=true), so users
+        cannot change them. The database is rebuilt with C(dconf update)
+        when a file changes.
+      - The settings are merged by C(path) in the order
+        O(dconf_group_settings), O(dconf_host_settings),
+        O(dconf_default_settings). The last entry of a path replaces the
+        earlier ones completely, including C(comment) and C(force).
+      - The database has to be listed in the dconf C(user) profile. The
+        profile shipped by Fedora lists V(local), V(site) and V(distro).
+      - Keyfiles of a database are read in alphabetical order, the last
+        value of a key wins.
+
+    options:
+      dconf_db_name:
+        description:
+          - Name of the system dconf database. The files are written to
+            C(/etc/dconf/db/<dconf_db_name>.d).
+        type: str
+        required: false
+        default: local
+      dconf_filename:
+        description:
+          - Name of the keyfile in the database directory and of the lock
+            file in its C(locks) directory. Keep the high number prefix so
+            the keyfile wins over other keyfiles of the database.
+        type: str
+        required: false
+        default: 99-potos
+      dconf_group_settings:
+        description:
+          - Generic settings for a group of hosts. They have the lowest
+            precedence.
+        type: list
+        elements: dict
+        required: false
+        default: []
+        options:
+          path:
+            description:
+              - Full path of the dconf key, e.g.
+                V(/org/gnome/desktop/screensaver/lock-enabled).
+            type: str
+            required: true
+          value:
+            description:
+              - Value of the key in GVariant text format, e.g. V(true),
+                V(uint32 295) or V('a string'). Strings need single quotes
+                inside the value. YAML booleans are written as V(true) and
+                V(false).
+            type: raw
+            required: true
+          comment:
+            description:
+              - Comment written above the setting in the keyfile.
+            type: str
+            required: false
+          force:
+            description:
+              - Lock the key, so users cannot change it.
+            type: bool
+            required: false
+            default: false
+      dconf_host_settings:
+        description:
+          - Customizations of individual hosts. They override
+            O(dconf_group_settings).
+        type: list
+        elements: dict
+        required: false
+        default: []
+        options:
+          path:
+            description:
+              - Full path of the dconf key, e.g.
+                V(/org/gnome/desktop/screensaver/lock-enabled).
+            type: str
+            required: true
+          value:
+            description:
+              - Value of the key in GVariant text format, e.g. V(true),
+                V(uint32 295) or V('a string'). Strings need single quotes
+                inside the value. YAML booleans are written as V(true) and
+                V(false).
+            type: raw
+            required: true
+          comment:
+            description:
+              - Comment written above the setting in the keyfile.
+            type: str
+            required: false
+          force:
+            description:
+              - Lock the key, so users cannot change it.
+            type: bool
+            required: false
+            default: false
+      dconf_default_settings:
+        description:
+          - Settings to enforce. They override O(dconf_group_settings) and
+            O(dconf_host_settings).
+          - Defaults to the screen lock and theme settings in
+            C(defaults/main.yml), setting this replaces them.
+        type: list
+        elements: dict
+        required: false
+        options:
+          path:
+            description:
+              - Full path of the dconf key, e.g.
+                V(/org/gnome/desktop/screensaver/lock-enabled).
+            type: str
+            required: true
+          value:
+            description:
+              - Value of the key in GVariant text format, e.g. V(true),
+                V(uint32 295) or V('a string'). Strings need single quotes
+                inside the value. YAML booleans are written as V(true) and
+                V(false).
+            type: raw
+            required: true
+          comment:
+            description:
+              - Comment written above the setting in the keyfile.
+            type: str
+            required: false
+          force:
+            description:
+              - Lock the key, so users cannot change it.
+            type: bool
+            required: false
+            default: false

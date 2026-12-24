@@ -1,0 +1,43 @@
+---
+- name: Converge
+  hosts: all
+  become: true
+  gather_facts: true
+  vars:
+    dconf_group_settings:
+      - path: /org/gnome/desktop/session/idle-delay
+        value: uint32 1200
+      - path: /org/xavier/cerebro/operator
+        value: "'xavier'"
+        comment: Who founded the school
+        force: true
+      - path: /org/xavier/danger-room/enabled
+        value: true
+        force: true
+      - path: /codename
+        value: "'x-men'"
+    dconf_host_settings:
+      - path: /org/gnome/desktop/session/idle-delay
+        value: uint32 600
+      - path: /org/gnome/desktop/screensaver/lock-delay
+        value: uint32 60
+      - path: /org/xavier/cerebro/operator
+        value: "'jean-grey'"
+        comment: Who sits in Cerebro
+      - path: /org/xavier/blackbird/pilot
+        value: "'cyclops'"
+        force: false
+    dconf_default_settings:
+      - path: /org/gnome/desktop/session/idle-delay
+        value: uint32 295
+        comment: Seconds of inactivity before the screen blanks
+        force: true
+      - path: /org/gnome/desktop/screensaver/lock-enabled
+        value: true
+        force: true
+      - path: /org/gnome/desktop/screensaver/lock-delay
+        value: uint32 0
+  tasks:
+    - name: Run the dconf role
+      ansible.builtin.include_role:
+        name: projectpotos.roles.dconf

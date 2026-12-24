@@ -1,0 +1,46 @@
+---
+- name: Assert - Validate the dconf key paths
+  ansible.builtin.assert:
+    that:
+      - item.path is regex('^(/[^/]+)+$')
+    fail_msg: >-
+      '{{ item.path }}' is not a dconf key path. It has to start with '/'
+      and must not end with '/' or contain '//'.
+    quiet: true
+  loop: "{{ __dconf_settings }}"
+  loop_control:
+    label: "{{ item.path }}"
+
+- name: Package - Ensure dconf is installed
+  ansible.builtin.package:
+    name: dconf
+    state: present
+
+- name: File - Ensure the dconf database directories exist
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  loop:
+    - "{{ dconf_db_dir }}"
+    - "{{ dconf_db_dir }}/locks"
+
+- name: Template - Place the dconf keyfile
+  ansible.builtin.template:
+    src: keyfile.j2
+    dest: "{{ dconf_db_dir }}/{{ dconf_filename }}"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Rebuild dconf database
+
+- name: Template - Place the dconf lock file
+  ansible.builtin.template:
+    src: locks.j2
+    dest: "{{ dconf_db_dir }}/locks/{{ dconf_filename }}"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Rebuild dconf database
