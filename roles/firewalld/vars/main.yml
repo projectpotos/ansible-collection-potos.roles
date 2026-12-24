@@ -1,0 +1,5 @@
+---
+__firewalld_all_services: "{{ (firewalld_services + firewalld_group_services + firewalld_host_services) | unique }}"
+__firewalld_all_tcp_ports: "{{ (firewalld_tcp_ports + firewalld_group_tcp_ports + firewalld_host_tcp_ports) | unique }}"
+__firewalld_all_udp_ports: "{{ (firewalld_udp_ports + firewalld_group_udp_ports + firewalld_host_udp_ports) | unique }}"
+__firewalld_all_icmp_allowed: "{{ (firewalld_icmp_allowed + firewalld_group_icmp_allowed + firewalld_host_icmp_allowed) | unique }}"

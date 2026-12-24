@@ -28,6 +28,26 @@ argument_specs:
         description:
           - ICMP types (see firewall-cmd --get-icmptypes) to allow.
           - All other ICMP types known to firewalld are blocked.
+      firewalld_group_services:
+        type: list
+        elements: str
+        default: []
+        description: Additional group-specific firewalld services to allow.
+      firewalld_group_tcp_ports:
+        type: list
+        elements: str
+        default: []
+        description: Additional group-specific TCP ports (or port ranges) to open.
+      firewalld_group_udp_ports:
+        type: list
+        elements: str
+        default: []
+        description: Additional group-specific UDP ports (or port ranges) to open.
+      firewalld_group_icmp_allowed:
+        type: list
+        elements: str
+        default: []
+        description: Additional group-specific ICMP types to allow.
       firewalld_host_services:
         type: list
         elements: str
