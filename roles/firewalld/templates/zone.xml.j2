@@ -2,7 +2,7 @@
 <!-- {{ ansible_managed }} -->
 <zone>
   <short>potos</short>
-  <description>This zone blocks all inbound network packets, except for select services & exceptions. Incoming packets that are related to outgoing network connections are accepted. Outgoing network connections are allowed.</description>
+  <description>This zone blocks all inbound network packets, except for select services and exceptions. Incoming packets that are related to outgoing network connections are accepted. Outgoing network connections are allowed.</description>
 {% for service in __firewalld_all_services %}
   <service name="{{ service }}"/>
 {% endfor %}
