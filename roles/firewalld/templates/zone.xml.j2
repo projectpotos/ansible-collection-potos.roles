@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- {{ ansible_managed }} -->
+<zone>
+  <short>potos</short>
+  <description>This zone blocks all inbound network packets, except for select services and exceptions. Incoming packets that are related to outgoing network connections are accepted. Outgoing network connections are allowed.</description>
+{% for service in __firewalld_all_services %}
+  <service name="{{ service }}"/>
+{% endfor %}
+{% for port in __firewalld_all_tcp_ports %}
+  <port protocol="tcp" port="{{ port }}"/>
+{% endfor %}
+{% for port in __firewalld_all_udp_ports %}
+  <port protocol="udp" port="{{ port }}"/>
+{% endfor %}
+{% for icmp_type in __firewalld_icmp_blocks | difference(__firewalld_all_icmp_allowed) | sort %}
+  <icmp-block name="{{ icmp_type }}"/>
+{% endfor %}
+</zone>

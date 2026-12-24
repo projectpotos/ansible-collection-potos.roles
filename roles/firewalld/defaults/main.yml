@@ -1,0 +1,19 @@
+---
+# defaults for default config
+firewalld_services:
+  - dhcpv6-client
+firewalld_tcp_ports: []
+firewalld_udp_ports: []
+firewalld_icmp_allowed: []
+
+# defaults for group overrides
+firewalld_group_services: []
+firewalld_group_tcp_ports: []
+firewalld_group_udp_ports: []
+firewalld_group_icmp_allowed: []
+
+# defaults for host overrides
+firewalld_host_services: []
+firewalld_host_tcp_ports: []
+firewalld_host_udp_ports: []
+firewalld_host_icmp_allowed: []
